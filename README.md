@@ -11,7 +11,7 @@
 | [say-it-plainly](skills/say-it-plainly/README.md) | 把绕口的回答、文档和界面文案改成读者一遍能懂的表达 | 1.0.0 |
 | [interactive-visual-director](skills/interactive-visual-director/README.md) | 为品牌官网、产品官网和交互体验构思原创视觉，用可观看的作品验证方向，并在开发中保留已获认可的创意 | R2 |
 | [spatial-experience-director](skills/spatial-experience-director/README.md) | 为产品或品牌官网构思、验证和制作具有主动视角与实时空间交互的体验，覆盖空间探索、视觉资产、艺术指导及整站交付 | 未标注 |
-| [project-navigator](skills/project-navigator/README.md) | 跨平台项目启动装配、防臃肿选型与轻量进度导航：理清模糊需求、对重型套件拆包体检、开局配齐刚需底座并维护单文件进度状态，随时可查进度或在卡壳时防冲突救场 | 1.1.0 |
+| [project-navigator](skills/project-navigator/README.md) | 跨平台项目启动装配、防臃肿选型与轻量进度导航：区分创意空白与形态已定两段装配、对重型套件拆包体检、维护单文件进度状态，随时可查进度或在卡壳时防冲突救场 | 1.2.0 |
 
 每个技能的安装、调用方式和注意事项见对应 `README.md`。
 
