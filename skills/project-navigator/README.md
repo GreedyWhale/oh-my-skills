@@ -7,7 +7,7 @@
 
 ## 安装
 
-选择 `skills/project-navigator`，保留 `SKILL.md`。
+选择 `skills/project-navigator`，保留 `SKILL.md` 和 `references/`。
 
 ```text
 使用 $skill-installer，从 GreedyWhale/oh-my-skills 安装 skills/project-navigator。
@@ -40,3 +40,7 @@
 - 适用于需要**清晰进度掌控感、动态拼装多 Skill、避免重文档和形式主义复盘**的新项目启动与迭代开发。
 - 本技能不绑定任何具体框架、组件库或编程平台；若项目已通过 [project-rules-init](../project-rules-init/README.md) 初始化两层规则，本技能会保留并复用已有规则，不覆写用户定制。
 - 涉及大胆原创品牌/产品官网创意视觉时，可在装配插槽 B 中搭配 [interactive-visual-director](../interactive-visual-director/README.md) 或 [spatial-experience-director](../spatial-experience-director/README.md)。
+
+## 参考资料
+
+- [多 Skill 组合最佳实践蓝图（三层解耦模式与垂直切片说明）](references/multi-skill-best-practice.md)
