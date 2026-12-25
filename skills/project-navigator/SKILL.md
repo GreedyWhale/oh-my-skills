@@ -12,110 +12,169 @@ description: >-
 
 # Project Navigator — 1.0.0
 
-本技能沉淀的是**长期有效的工程避坑模式与轻量进度导航**，而不是写死某一代框架或技能的静态模板。具体选用的框架、组件底座和专项 Skill 一律结合当下上下文动态推荐、由用户拍板，再一键把项目装配成对应的工作环境。
+This skill enforces **durable engineering patterns** while keeping specific
+frameworks, UI libraries, and specialist skills **dynamically chosen at project
+start**. It gives the user clear project control ("where are we / what is next")
+across tools (Antigravity, Claude Code, Cursor, Codex, etc.) without heavy
+ceremonies, persona roleplay, or multi-session bureaucracy.
 
-不依赖特定 AI 编程平台（通用兼容 Antigravity、Claude Code、Cursor、Codex 等），不靠角色扮演，不制造多会话官僚复盘。
+## Core Invariants (Default Pitfall Filter)
 
----
+Apply these 6 tool-agnostic invariants to every project:
 
-## 核心避坑不变量（所有项目默认过滤）
-
-在立项、设计、开发与验收全周期，用以下 6 条与具体技术栈无关的不变量提前挡住高频返工坑：
-
-1. **先证伪，再立项（范围止损）**：动笔前先做一轮精简对抗式范围校验，明确“最小真实业务验证目标”和显式的 **不做清单（Out of Scope）**。
-2. **真样本先于任何设计（数据画像前置）**：凡涉及数据解析、检索或密集展示的应用，必须先落盘 2–5 份真实脏数据样本并跑脚本输出数据画像（空值率、极限字符长度、语种/编码、异常或缺失值比例、特殊格式边界）。**严禁基于理想化假数据画界面原型或拍板布局。**
-3. **禁零底座手搓（复用成熟基建）**：在 UI 基础控件、数据表格、图标、鉴权、文件解析等成熟领域，开局即锁定当前技术栈最成熟的开源底座，禁止让 AI 从零手搓海量原生 CSS 或基础表单控件。
-4. **纵向切片 + 验收左移（真机连贯流与 3 分钟人测）**：按“真实后端 + 真实前端 + 真实数据”的端到端垂直切片推进，而非各自 Mock 盲写完再联调。第 1 天即配好一键本地启动命令（如 `make dev`）；每个切片完成后先跑**跨步骤连贯交互流**验证（如展开面板后再搜索、筛选、删除、刷新核验状态一致性，绝不只看静态单页截图），读图自检并当场修完明显缺陷，再立刻交付用户亲手试跑 3 分钟，通过后再进下一切片。
-5. **查修一体，拒绝只审不改（闭环收敛）**：审查、修复与复测在同一闭环内完成。高优及明显体验缺陷当场修掉并复测，禁止拆分成“只读审计会话 → 只记不改的复盘会话 → 独立关单会话”的接力空转，严禁把严重数据丢失或核心交互缺陷挂账拖延。
-6. **单源轻状态导航 + 克制治理**：磁盘只维护 1 份精简 `PROJECT_STATE.md`（约 50–80 行），确保任意新会话或跨工具切换都能零成本接管进度。项目规则保持精简且不重复全局规则；若项目中已存在 `AGENTS.md` 或由 `project-rules-init` 初始化的两层规则体系，**严禁覆盖或重写**，仅保留并增量对齐。开发中遇到 AI 小失误就地纠偏继续推进，不在交付中途停工反复折腾规则文档。
-
----
-
-## 模式 1｜项目启动与动态装配（Bootstrap）
-
-当用户要开新项目、接手已有项目，或希望按当前场景搭配多 Skill 环境时触发。
-
-### 第 1 步：摸清上下文（最多 1 轮精简问答）
-先静默检查当前目录（已有代码、文档、`git` 状态、本机已装技能/工具），只问无法推断的关键信息（不超过 2–3 问）：
-- 绿地新项目还是已有项目迭代？核心产品形态与目标用户是什么？
-- 现阶段能否拿到真实业务样本（或先下载公开真实样本）？
-- 有无明确语言/运行平台/成本/离线约束？
-
-### 第 2 步：3 插槽动态选型（禁止硬编码昨日工具）
-先盘点本机已安装的 Skill 与 CLI 工具；环境支持联网时，可快速检索当下最新成熟方案。围绕以下 **3 个可替换插槽**，给用户 **1 套主推荐组合**（最多附 1 套更轻或更重的备选，并用大白话讲清实际差异），等待用户拍板：
-
-- **插槽 A｜流程与进度骨架**：按项目体量与形态动态选型（例如绿地新项目匹配轻量状态驱动框架、老项目迭代匹配变更驱动工作流，或小项目直接使用本技能内置的单文件 `PROJECT_STATE.md`）。
-- **插槽 B｜领域专项 Skill 与成熟底座**：按产品形态匹配当下顺手的专项技能与开源基建（如中后台/交互界面匹配专业设计 Skill + 成熟组件/表格/图标库；官网创意视觉可衔接专项视觉导演技能；复杂后端/解析引擎匹配边界测试与代码审查技能）。
-- **插槽 C｜真实环境动态验收工具**：探测当前机器与工具链可用的真实运行时验证方式（如浏览器自动化 CLI、接口与真实样本回归脚本等）。
-
-未获用户确认前，不擅自安装外部技能或大规模生成脚手架。
-
-### 第 3 步：一键落地已确认环境
-用户拍板组合后，按所选方案执行装配：
-1. **安装与脚手架**：初始化确认的专项 Skill 与项目骨架，**当天配好一键本地启动命令**并写入 `README.md`。
-2. **实例化项目护栏**：将 6 条核心避坑不变量结合本次技术栈与所选插槽，落入精简项目规则（若已有 `AGENTS.md` / `project-rules-init` 规则体系则只做增量补充、绝不破坏原有定制）。
-3. **初始化 `PROJECT_STATE.md`**：在仓库根目录（或 `docs/PROJECT_STATE.md`）落盘单源状态文件，并立即引导进入第 1 阶段（范围压测 + 真实样本数据画像）。
-
----
-
-## 模式 2｜随时进度查询与下一步导航（Navigate）
-
-无论何时、新开会话还是切换编程工具，只要用户问“现在到哪一步了”“当前进度”“卡在哪”“下一步做什么”：
-
-1. **静默读取磁盘真源**：直接读取 `PROJECT_STATE.md`、项目入口规则，以及 `git status -s` 和最近 5 条 `git log --oneline`（不要反问用户复述历史）。
-2. **先验当前门禁再给建议**：
-   - 未落盘真实数据画像就准备画界面？→ 明确提醒并先补数据画像。
-   - 上一个切片尚未过真机连贯交互流检测或用户 3 分钟实测？→ 先收口当前切片，不急开下一切片。
-   - 全部切片已完成？→ 直接转入模式 3 做极速收口。
-3. **用极简结构直接答复**：
-   - **当前所处位置**：已完成里程碑与正在进行的阶段/切片。
-   - **门禁与卡点**：未通过的前置检查或待当场修复的高优缺陷。
-   - **唯一推荐下一步**：明确动作及需要调用的已装配专项 Skill（如有）。
+1. **Scope Before Code (Falsify First)**: Before designing or coding, run one
+   concise adversarial scope check to lock down (a) the minimum real validation
+   goal and (b) an explicit **Out of Scope** list.
+2. **Real Data Before Any Design**: For any data-heavy, parsing, or
+   table-driven app, collect 2–5 real messy samples first and run a quick script
+   to profile them (null rates, max/median text lengths, encodings, missing or
+   abnormal values, format quirks). **Never design UI or prototypes on idealized
+   mock data.**
+3. **Never Hand-Roll Commodity Foundations**: In mature domains (UI primitives,
+   data tables, icons, auth, parsing), lock in the most mature open-source
+   foundation for the chosen stack at setup time. Never let the agent hand-write
+   thousands of lines of raw CSS or bespoke basic controls.
+4. **Vertical Slices + Shift-Left Real Verification**: Build end-to-end slices
+   (real backend + real frontend + real data) instead of building mocked layers
+   in isolation. Provide a one-command local launch (`make dev` or equivalent)
+   on Day 1. After each slice, run a **stateful end-to-end flow check** in the
+   real runtime/browser (e.g., open panel -> search -> filter -> delete ->
+   reload to verify state coherence, not static single-state screenshots),
+   inspect visuals, fix obvious defects immediately, and hand the user a
+   **3-minute hands-on trial** before starting the next slice.
+5. **Fix Where Found (Zero Audit-Only Theater)**: Keep review, fix, and
+   verification inside the same loop. High/medium defects found during review
+   are fixed immediately and re-verified. Never split closing into separate
+   "audit session -> retrospective-only session -> ticket-closure session"
+   relays, and never defer severe UX or data-loss bugs just to satisfy ceremony.
+6. **Single-Source Lightweight State & Calm Governance**: Track progress in one
+   compact file (`PROJECT_STATE.md`, ~50–80 lines). Keep project rules lean
+   without duplicating global rules; if the repo already has `AGENTS.md` or a
+   two-layer rule system initialized by `project-rules-init`, **never overwrite
+   or reset it**—preserve existing constraints and align incrementally. When the
+   agent makes a minor mistake mid-build, correct it inline and keep shipping
+   instead of derailing delivery into multi-commit rule refactoring.
 
 ---
 
-## 模式 3｜切片验收与极速收口（Closeout）
+## Mode 1: Bootstrap a New or Existing Project
 
-当单个垂直切片完成或项目准备交付时（目标 15 分钟内闭环，不做多场复盘接力）：
+Trigger when the user wants to start a project, onboard an existing codebase, or
+assemble a skill stack.
 
-1. **真机连贯流动态验收**：启动真实服务，按真实用户操作顺序验证跨步骤状态联动（打开面板后搜索/筛选、异常输入拦截、刷新后持久化）与主流视口排版；若涉及界面，必须实际查看真实数据截图并当场修掉肉眼可见问题。
-2. **聚焦高风险审查**：仅对核心高风险逻辑（解析器、文件上传、数据库事务并发、权限、导出）执行 1 次独立边界/对抗检查，高优与中优问题**当场修复并复测**。
-3. **交付用户 3 分钟试跑**：给出准确的一键启动命令和 3–5 条关键操作路径，由用户亲手试用确认。
-4. **干净收尾**：清理测试遗留脏数据与临时文件，跑通构建与核心测试，核对 `README.md` 启动说明无误，更新 `PROJECT_STATE.md`；确属后续版本的想法浓缩进简短 `TODO.md`，结束交付。
+### Step 1 — Gather Minimal Context (1 Short Turn)
+Inspect the workspace first (existing files, `git` state, installed local
+skills/CLIs). Ask only what cannot be inferred (at most 2–3 brief questions):
+- Greenfield or existing codebase? What is the concrete product and target user?
+- Are real domain samples available now, or should we fetch realistic public
+  samples before designing?
+- Any hard stack, platform, budget, or offline constraints?
+
+### Step 2 — Dynamic Slot Recommendation (Never Hardcode Yesterday's Tools)
+Inspect locally installed skills and tools first; if web search is available and
+helpful, verify current best-in-class lightweight options. Recommend **1 primary
+combination** (plus at most 1 leaner or heavier alternative with practical
+trade-offs) across **3 replaceable slots**:
+
+- **Slot A — Workflow & State Skeleton**: Match project size and lifecycle
+  (e.g., lightweight state-driven workflow for greenfield, delta-first change
+  workflow for brownfield, or this skill's native `PROJECT_STATE.md` for small
+  fast projects).
+- **Slot B — Domain Specialist Skills & Tech Foundation**: Match the product
+  shape (e.g., current UI design skill + mature component/table/icon library for
+  app UIs; dedicated visual-direction skill for expressive brand sites;
+  adversarial/TDD skill for complex parsers or backend engines).
+- **Slot C — Real-Environment Verification Tool**: Detect what runs smoothly on
+  this machine/platform (e.g., available browser automation CLI for web UIs,
+  real-sample integration harness for backend services).
+
+Do not install external skills or generate heavy scaffolding until the user
+confirms the combination.
+
+### Step 3 — Assemble the Confirmed Environment
+Once confirmed:
+1. **Install/Initialize** the confirmed skills and project scaffold, including a
+   verified **one-command local launch** documented in `README.md`.
+2. **Instantiate Project Guardrails**: Apply the 6 Core Invariants to the chosen
+   stack in a lean project rule file (preserving and incrementally aligning if
+   `AGENTS.md` or `project-rules-init` rules already exist).
+3. **Initialize `PROJECT_STATE.md`** at the repo root (or `docs/PROJECT_STATE.md`)
+   and move straight into Stage 1 (Scope Check + Real Data Profile).
 
 ---
 
-## 极简 `PROJECT_STATE.md` 结构参考
+## Mode 2: Navigate Progress & Next Step (Anytime, Any Session)
 
-保持全文精炼（建议不超过 80 行），确保任何模型与会话都能瞬间载入：
+Trigger whenever the user asks about progress, blockers, or next steps, or opens
+a fresh session/tool in an existing project.
+
+1. **Read disk truth silently**: Read `PROJECT_STATE.md`, project entry rules,
+   `git status -s`, and `git log -n 5 --oneline` (do not ask the user to recap
+   previous sessions).
+2. **Check active gate before recommending**:
+   - About to design UI without a `Real Data Profile`? -> Block and profile real
+     samples first.
+   - About to start Slice N+1 before Slice N passed real-runtime stateful flow
+     checks and the user's 3-minute trial? -> Finish Slice N first.
+   - All slices done? -> Proceed straight to Mode 3 (Fast Closeout).
+3. **Reply concisely** with:
+   - **Current status**: Active stage/slice and completed milestones.
+   - **Active gate / blocker**: Unmet prerequisite or open high-priority defect.
+   - **Recommended next action**: One concrete step (and which installed
+     specialist skill to invoke, if any).
+
+---
+
+## Mode 3: Slice Verification & Fast Closeout (15 Minutes, Not 7 Sessions)
+
+When a vertical slice or final delivery is ready:
+1. **Stateful real-runtime check**: Launch the real app and verify cross-step
+   user flows (state coherence across actions, error states, persistence after
+   reload) at realistic viewports/inputs. Inspect screenshots for UI work and
+   fix visible defects on the spot.
+2. **Targeted hard-core review**: Run one focused edge-case/concurrency/security
+   pass only on high-risk logic (parsers, uploads, DB transactions, auth,
+   exports). Fix High/Medium findings immediately and re-verify.
+3. **User 3-minute trial**: Give the user the exact launch command and 3–5
+   concrete flows to try.
+4. **Clean closeout**: Remove test artifacts and dirty seed records, verify
+   build and tests pass, confirm `README.md` startup instructions are accurate,
+   update `PROJECT_STATE.md`, and log genuinely deferred ideas in a short
+   `TODO.md`.
+
+---
+
+## Minimal `PROJECT_STATE.md` Schema
+
+Keep this file compact (under ~80 lines) so any model or tool loads it cleanly:
 
 ```markdown
-# Project State — <项目名称>
+# Project State — <Project Name>
 
-- **当前阶段**：`Scope` | `DataProfile` | `Contract+Scaffold` | `Slice N` | `Done`
-- **已装配组合**：
-  - 插槽 A（流程骨架）：<已确认方案>
-  - 插槽 B（专项能力与底座）：<已确认方案>
-  - 插槽 C（真机验收工具）：<已确认方案>
-- **一键启动命令**：`<如 make dev>`
+- **Stage**: `Scope` | `DataProfile` | `Contract+Scaffold` | `Slice N` | `Done`
+- **Assembled Stack**:
+  - Slot A (Workflow): <selected>
+  - Slot B (Domain Skills & Foundation): <selected>
+  - Slot C (Verification): <selected>
+- **Launch Command**: `<e.g. make dev>`
 
-## 范围边界
-- **最小验证目标**：<一句话>
-- **坚决不做（Out of Scope）**：<列出砍掉项>
+## Scope & Out-of-Scope
+- **Validation Goal**: <1 sentence>
+- **Out of Scope**: <explicitly excluded items>
 
-## 阶段门禁
-- [ ] 范围已压测收敛
-- [ ] 真实样本数据画像已落盘（`docs/data-profile.md`）
-- [ ] 契约与一键启动脚手架就绪
-- [ ] 基于真实样本的 UI 视觉基准已获认可（有界面时适用）
+## Gates
+- [ ] Scope hardened
+- [ ] Real data profiled (`docs/data-profile.md`)
+- [ ] Contract & scaffold with one-command launch ready
+- [ ] UI baseline approved with real sample data (if UI exists)
 
-## 垂直切片清单
-- [ ] **Slice 1**：<端到端可演示能力> — 状态：`pending | in_progress | needs_user_trial | done`
-- [ ] **Slice 2**：...
+## Vertical Slices
+- [ ] **Slice 1**: <end-to-end usable capability> — Status: `pending | in_progress | needs_user_trial | done`
+- [ ] **Slice 2**: ...
 
-## 待当场修复的高优问题
-- （清零后再进入下一切片）
+## Open High-Priority Fixes
+- (Clear before starting the next slice)
 
-## 下一步
-- <唯一明确动作>
+## Next Step
+- <Single unambiguous next action>
 ```
