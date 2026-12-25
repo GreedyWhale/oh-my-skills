@@ -1,0 +1,42 @@
+# project-navigator
+
+跨平台项目启动装配与轻量进度导航：开局过滤常见 AI 开发坑点并结合当下上下文动态推荐适配组合，用户确认后自动落盘环境与单文件进度状态，随时可查进度与下一步。
+
+- 版本：1.0.0
+- 技能目录：`skills/project-navigator/`
+
+## 安装
+
+选择 `skills/project-navigator`，保留 `SKILL.md`。
+
+```text
+使用 $skill-installer，从 GreedyWhale/oh-my-skills 安装 skills/project-navigator。
+```
+
+也可以克隆本仓库后，将 `skills/project-navigator/` 完整复制到个人技能目录，例如 `~/.agents/skills/project-navigator/`、`~/.gemini/config/skills/project-navigator/`、`~/.claude/skills/project-navigator/` 或 `~/.cursor/skills/project-navigator/`。目标已存在时先检查版本和本地修改，不要直接覆盖。
+
+## 调用
+
+### 1. 启动新项目 / 装配工作流环境
+
+```text
+使用 $project-navigator，启动这个项目：[一句话描述产品与目标用户]。先帮我过滤常见开发坑点，结合我当前环境和当下好用的方案动态推荐一套组合，等我确认后再装配环境。
+```
+
+### 2. 跨会话或跨工具随时查进度与下一步
+
+```text
+使用 $project-navigator，看看当前项目进度、未过门禁和卡点，告诉我下一步做什么。
+```
+
+### 3. 切片完成与交付前快速收口
+
+```text
+使用 $project-navigator，按收口模式做真机连贯交互流验收，修完高优问题后给我启动命令让我试跑 3 分钟。
+```
+
+## 适用边界与配合说明
+
+- 适用于需要**清晰进度掌控感、动态拼装多 Skill、避免重文档和形式主义复盘**的新项目启动与迭代开发。
+- 本技能不绑定任何具体框架、组件库或编程平台；若项目已通过 [project-rules-init](../project-rules-init/README.md) 初始化两层规则，本技能会保留并复用已有规则，不覆写用户定制。
+- 涉及大胆原创品牌/产品官网创意视觉时，可在装配插槽 B 中搭配 [interactive-visual-director](../interactive-visual-director/README.md) 或 [spatial-experience-director](../spatial-experience-director/README.md)。
