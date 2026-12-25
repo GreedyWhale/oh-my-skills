@@ -1,30 +1,33 @@
 ---
 name: project-navigator
 description: >-
-  Cross-platform, tool-agnostic project bootstrapper and lightweight progress
-  navigator. Use when starting a new project or onboarding an existing codebase
-  to filter common AI-coding pitfalls, dynamically recommend the best current
-  skills and technical foundations for the context, assemble the environment
-  (scaffold, lean project guardrails, and PROJECT_STATE.md) after user
-  confirmation, or whenever the user asks about current progress, active gates,
-  or what to do next across sessions and coding tools.
+  Cross-platform, tool-agnostic project bootstrapper, anti-bloat stack assembler,
+  mid-project rescuer, and lightweight progress navigator. Use when starting a
+  new project or onboarding an existing codebase to clarify vague requirements,
+  filter common AI-coding pitfalls, cherry-pick specialist skills without
+  heavy-suite bloat, assemble conflict-free foundations and PROJECT_STATE.md,
+  rescue mid-project quality blockers safely, or check progress and next steps
+  across sessions and coding tools.
 ---
 
-# Project Navigator — 1.0.0
+# Project Navigator — 1.1.0
 
 This skill enforces **durable engineering patterns** while keeping specific
 frameworks, UI libraries, and specialist skills **dynamically chosen at project
-start**. It gives the user clear project control ("where are we / what is next")
-across tools (Antigravity, Claude Code, Cursor, Codex, etc.) without heavy
-ceremonies, persona roleplay, or multi-session bureaucracy.
+start**. It assumes users do not need to speak engineering jargon or specify
+perfect requirements upfront, giving them clear project control across tools
+(Antigravity, Claude Code, Cursor, Codex, etc.) without heavy ceremonies,
+persona roleplay, or multi-session bureaucracy.
 
 ## Core Invariants (Default Pitfall Filter)
 
 Apply these 6 tool-agnostic invariants to every project:
 
-1. **Scope Before Code (Falsify First)**: Before designing or coding, run one
-   concise adversarial scope check to lock down (a) the minimum real validation
-   goal and (b) an explicit **Out of Scope** list.
+1. **Scope Before Code (Falsify First)**: Never assume the user can state a
+   crystal-clear spec upfront. Run concise, plain-language questioning (1–2
+   concrete questions per turn) to surface the real user scenario, the minimum
+   validation goal, and an explicit **Out of Scope** list before designing or
+   coding.
 2. **Real Data Before Any Design**: For any data-heavy, parsing, or
    table-driven app, collect 2–5 real messy samples first and run a quick script
    to profile them (null rates, max/median text lengths, encodings, missing or
@@ -32,7 +35,7 @@ Apply these 6 tool-agnostic invariants to every project:
    mock data.**
 3. **Never Hand-Roll Commodity Foundations**: In mature domains (UI primitives,
    data tables, icons, auth, parsing), lock in the most mature open-source
-   foundation for the chosen stack at setup time. Never let the agent hand-write
+   foundation for the chosen stack on Day 1. Never let the agent hand-write
    thousands of lines of raw CSS or bespoke basic controls.
 4. **Vertical Slices + Shift-Left Real Verification**: Build end-to-end slices
    (real backend + real frontend + real data) instead of building mocked layers
@@ -62,31 +65,55 @@ Apply these 6 tool-agnostic invariants to every project:
 Trigger when the user wants to start a project, onboard an existing codebase, or
 assemble a skill stack.
 
-### Step 1 — Gather Minimal Context (1 Short Turn)
+### Step 1 — Plain-Language Context Discovery
 Inspect the workspace first (existing files, `git` state, installed local
-skills/CLIs). Ask only what cannot be inferred (at most 2–3 brief questions):
-- Greenfield or existing codebase? What is the concrete product and target user?
+skills/CLIs). Do not expect the user to provide a formal PRD or technical terms;
+ask only what cannot be inferred, paced at **1–2 plain questions per turn**:
+- Greenfield or existing codebase? What real problem does it solve and who uses
+  it?
 - Are real domain samples available now, or should we fetch realistic public
   samples before designing?
-- Any hard stack, platform, budget, or offline constraints?
+- Any hard platform, budget, or offline constraints?
 
-### Step 2 — Dynamic Slot Recommendation (Never Hardcode Yesterday's Tools)
+### Step 2 — Dynamic Slot Recommendation + Anti-Bloat Check
 Inspect locally installed skills and tools first; if web search is available and
-helpful, verify current best-in-class lightweight options. Recommend **1 primary
-combination** (plus at most 1 leaner or heavier alternative with practical
-trade-offs) across **3 replaceable slots**:
+helpful, verify current best-in-class options.
 
-- **Slot A — Workflow & State Skeleton**: Match project size and lifecycle
-  (e.g., lightweight state-driven workflow for greenfield, delta-first change
-  workflow for brownfield, or this skill's native `PROJECT_STATE.md` for small
-  fast projects).
-- **Slot B — Domain Specialist Skills & Tech Foundation**: Match the product
-  shape (e.g., current UI design skill + mature component/table/icon library for
-  app UIs; dedicated visual-direction skill for expressive brand sites;
-  adversarial/TDD skill for complex parsers or backend engines).
-- **Slot C — Real-Environment Verification Tool**: Detect what runs smoothly on
-  this machine/platform (e.g., available browser automation CLI for web UIs,
-  real-sample integration harness for backend services).
+**Essential Foundations Upfront (Never Defer Core Domain Needs)**:
+Assemble all **required domain foundations** on Day 1—if the project has a web
+UI, pair a proven UI design skill + mature component/table/icon library + real
+browser verifier upfront rather than waiting until the UI looks broken to patch
+it in. Cut **bureaucratic ceremony**, never essential domain capability.
+
+**Anti-Bloat Pre-Install Check (4 Red Flags)**:
+Before recommending or installing any third-party workflow or methodology suite,
+inspect its footprint. Raise an explicit warning and **forbid default full-suite
+installation** if it triggers any of these red flags:
+1. **Skill explosion / persona theater**: Ships >5 bundled sub-skills or splits
+   ordinary delivery across multiple role-playing personas.
+2. **Docs heavier than code**: Demands multiple duplicated planning/ticket
+   markdown trees or decorative static reports before running real code.
+3. **Audit-only / relay bureaucracy**: Forbids fixing bugs during review or
+   retrospective, or forces separate sessions solely to close tickets.
+4. **Overstepping domain weaknesses**: Uses a generic text-methodology agent to
+   replace real UI component foundations or live runtime verification.
+
+**Cherry-Pick by Slot**:
+Whenever a recommended option belongs to a multi-skill suite, present a concise
+3-line breakdown for first-time users (**Install only**: 1–3 high-leverage
+single skills | **Skip**: redundant ceremony/roles | **Lightweight
+replacement**: e.g., `PROJECT_STATE.md` + mature UI foundation).
+
+Recommend **1 primary combination** (plus at most 1 alternative with practical
+trade-offs) across **3 replaceable slots**:
+- **Slot A — Workflow & State Skeleton**: Lightweight state/change workflow
+  matching project size, or native `PROJECT_STATE.md` for small fast projects.
+- **Slot B — Domain Specialist Skills & Tech Foundation**: All required
+  foundations for the product shape (UI design skill + component foundation for
+  apps; dedicated visual-direction skill for expressive brand sites; targeted
+  edge-case/TDD review for complex backend logic).
+- **Slot C — Real-Environment Verification Tool**: Best working runtime/browser
+  verification tool on this machine/platform.
 
 Do not install external skills or generate heavy scaffolding until the user
 confirms the combination.
@@ -141,6 +168,27 @@ When a vertical slice or final delivery is ready:
    build and tests pass, confirm `README.md` startup instructions are accurate,
    update `PROJECT_STATE.md`, and log genuinely deferred ideas in a short
    `TODO.md`.
+
+---
+
+## Mode 4: Mid-Project Safe Rescue (When Blocked on a Specialist Area)
+
+Trigger when the user hits a quality wall mid-project (e.g., ugly/unusable UI,
+broken parsing, messy architecture) and is unsure what skill/tool to add or
+worried about conflicting with existing rules and code.
+
+1. **Audit current constraints first**: Silently inspect existing rules
+   (`AGENTS.md`, global/local skills), manifests (`package.json`,
+   `pyproject.toml`), and `PROJECT_STATE.md` to map conflict boundaries.
+2. **Propose a conflict-free rescue plan**: Identify the root cause (missing
+   foundation vs. backend/data bug vs. missing specialist skill) and propose
+   **one safe, bounded fix** stating clearly:
+   - Whether any new single-purpose skill or library is actually needed (apply
+     the 4 Red Flags check—never drop a heavy suite onto an active repo).
+   - How it stays isolated from existing rules/code with zero rule duplication.
+   - Exact files or slice scope touched.
+3. **Execute after confirmation** and immediately re-verify on the real running
+   app before moving on.
 
 ---
 

@@ -1,8 +1,8 @@
 # project-navigator
 
-跨平台项目启动装配与轻量进度导航：开局过滤常见 AI 开发坑点并结合当下上下文动态推荐适配组合，用户确认后自动落盘环境与单文件进度状态，随时可查进度与下一步。
+跨平台项目启动装配、防臃肿选型与轻量进度导航：用大白话帮用户理清需求、过滤常见 AI 开发坑点与重型套件膨胀风险，一次配齐刚需专业底座并落盘单文件进度状态，随时可查进度、验收切片或在卡壳时做防冲突定向救场。
 
-- 版本：1.0.0
+- 版本：1.1.0
 - 技能目录：`skills/project-navigator/`
 
 ## 安装
@@ -35,12 +35,18 @@
 使用 $project-navigator，验收当前切片。
 ```
 
+### 4. 开发中途遇到专业卡点（防冲突定向救场）
+
+```text
+使用 $project-navigator，这块做出来的效果不行（或卡住了），帮我排查并给个不冲突的解决或补位方案。
+```
+
 ## 适用边界与配合说明
 
-- 适用于需要**清晰进度掌控感、动态拼装多 Skill、避免重文档和形式主义复盘**的新项目启动与迭代开发。
+- 适用于需要**清晰进度掌控感、动态拼装多 Skill、避免重文档和形式主义复盘**的新项目启动与迭代开发；不要求使用者提前写清专业规格或自行判断该装什么插件。
 - 本技能不绑定任何具体框架、组件库或编程平台；若项目已通过 [project-rules-init](../project-rules-init/README.md) 初始化两层规则，本技能会保留并复用已有规则，不覆写用户定制。
 - 涉及大胆原创品牌/产品官网创意视觉时，可在装配插槽 B 中搭配 [interactive-visual-director](../interactive-visual-director/README.md) 或 [spatial-experience-director](../spatial-experience-director/README.md)。
 
 ## 参考资料
 
-- [多 Skill 组合最佳实践蓝图（三层解耦模式与垂直切片说明）](references/multi-skill-best-practice.md)
+- [多 Skill 组合最佳实践蓝图（三层解耦模式、垂直切片与重型套件拆包样本）](references/multi-skill-best-practice.md)
